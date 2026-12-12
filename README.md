@@ -1,8 +1,27 @@
 # AeroDrop
 
+[![CI](https://github.com/YIQIULiam/AeroDrop/actions/workflows/ci.yml/badge.svg)](https://github.com/YIQIULiam/AeroDrop/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/YIQIULiam/AeroDrop?color=2563eb)](https://github.com/YIQIULiam/AeroDrop/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
+[![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows_10%2F11-0078d4)](https://github.com/YIQIULiam/AeroDrop/releases)
+
+简体中文 | [English](README.en.md)
+
 在同一个 Wi-Fi 下，用 Windows 电脑与手机互传原图、视频、文件和文字。电脑开一个桌面窗口，手机扫码即用。两端直接连接，传输期间无需互联网。
 
+<p align="center">
+  <img src="docs/desktop.png" alt="AeroDrop 桌面传输工作台（演示数据）" width="680">
+  <img src="docs/mobile.png" alt="AeroDrop 手机扫码网页端（演示数据）" width="215">
+</p>
+
 ## 第一次使用
+
+**方式一：下载免安装版（推荐普通用户）**
+
+1. 前往 [**GitHub Releases**](https://github.com/YIQIULiam/AeroDrop/releases) 下载最新的 `AeroDrop-v*-windows-x64.zip`，完整解压到任意可写目录（保留 `AeroDrop` 文件夹内的所有文件）。
+2. 双击 **`AeroDrop.exe`** 直接打开窗口，无需安装 Python。首次启动若出现 Windows 防火墙提示，勾选 **“专用网络”** 并允许访问，再用手机扫码即可互传。
+
+**方式二：从源码一键安装**
 
 1. 在 Windows 10/11 安装 64 位 Python 3.10 或更高版本。克隆仓库，或在 GitHub 的 **Code → Download ZIP** 下载源码并完整解压到可写目录。
 2. 双击 **`install.bat`**。它会创建项目专用的 `.venv` 并安装依赖，首次安装需要联网。若系统提示缺少 WebView2 Runtime，请安装微软的 Evergreen Runtime 后重新启动。[微软 WebView2 安装说明](https://learn.microsoft.com/zh-cn/microsoft-edge/webview2/concepts/distribution)

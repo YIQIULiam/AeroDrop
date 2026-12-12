@@ -1,0 +1,79 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-release:
+    name: Build Windows x64 Portable Release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies and PyInstaller
+        run: |
+          python -m pip install ".[test]" "pyinstaller>=6.10,<7"
+
+      - name: Run test suite before packaging
+        run: python -m pytest -q
+
+      - name: Build AeroDrop portable bundle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build | Out-Null
+          Set-Content -Path build\entry.py -Encoding UTF8 -Value "from aerodrop.app import main`nraise SystemExit(main())"
+          python -m PyInstaller --noconfirm --clean --onedir --windowed `
+            --name AeroDrop `
+            --paths src `
+            --collect-data aerodrop `
+            --collect-all pywebview `
+            --collect-binaries pillow_heif `
+            --hidden-import uvicorn.logging `
+            --hidden-import uvicorn.loops.auto `
+            --hidden-import uvicorn.protocols.http.auto `
+            --hidden-import uvicorn.protocols.websockets.auto `
+            --hidden-import uvicorn.lifespan.off `
+            --workpath build\pyinstaller `
+            build\entry.py
+
+          if (!(Test-Path "dist\AeroDrop\AeroDrop.exe")) {
+            throw "AeroDrop.exe was not generated"
+          }
+          if (!(Test-Path "dist\AeroDrop\_internal\aerodrop\assets\desktop.html")) {
+            throw "Bundled web assets missing from dist"
+          }
+          Copy-Item LICENSE, README.md, README.en.md -Destination "dist\AeroDrop\"
+
+          $tag = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "v1.0.0" }
+          New-Item -ItemType Directory -Force release_out | Out-Null
+          $zipName = "AeroDrop-$tag-windows-x64.zip"
+          Compress-Archive -Path "dist\AeroDrop" -DestinationPath "release_out\$zipName" -Force
+          $hash = (Get-FileHash "release_out\$zipName" -Algorithm SHA256).Hash.ToLower()
+          Set-Content -Path "release_out\SHA256SUMS.txt" -Encoding UTF8 -Value "$hash  $zipName"
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release_out/*.zip
+            release_out/SHA256SUMS.txt
+          generate_release_notes: true
+          body: |
+            ### Windows 免安装版 / Portable Windows Build (x64)
+            1. 下载并完整解压 **`AeroDrop-${{ github.ref_name }}-windows-x64.zip`**（保留整个 `AeroDrop` 文件夹结构）。
+            2. 双击 **`AeroDrop\AeroDrop.exe`** 即可启动，无需安装 Python。需要 Windows 10/11 自带的 Microsoft Edge WebView2 Runtime。
+
+            1. Download and extract **`AeroDrop-${{ github.ref_name }}-windows-x64.zip`** (keep all files inside the `AeroDrop` folder together).
+            2. Double-click **`AeroDrop\AeroDrop.exe`** to launch—no Python installation required.
