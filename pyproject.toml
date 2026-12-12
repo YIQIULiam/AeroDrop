@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aerodrop"
+version = "1.0.0"
+description = "在本地 Wi-Fi 上直接传送原始文件与文字的桌面工具"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "anyio>=4,<5",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "websockets>=15,<17",
+    "pywebview>=6.2,<7",
+    "psutil>=6,<8",
+    "qrcode[pil]>=8,<9",
+    "Pillow>=11.3,<14",
+    "pillow-heif>=0.20,<2",
+    "pywin32>=306; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "httpx>=0.27,<1"]
+
+[project.gui-scripts]
+AeroDrop = "aerodrop.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aerodrop = ["assets/*.html", "assets/*.css", "assets/*.js", "assets/*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

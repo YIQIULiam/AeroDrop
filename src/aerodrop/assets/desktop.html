@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <!--policy-->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AeroDrop</title>
+  <link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2.5h7A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14.8 5.3 3.9 3.9M5 19l4.9-1 10.3-10.3a2 2 0 0 0 0-2.8l-1.1-1.1a2 2 0 0 0-2.8 0L6 14.2Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14a8.5 8.5 0 0 1-10.4-10A8.6 8.6 0 1 0 20.5 14Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="12.5" rx="2.5"/><path d="M16 5H6a2 2 0 0 0-2 2v9"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M19 10a7.4 7.4 0 1 0-.4 6m.7-10v4.6h-4.6"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6.5 12.5a8.7 8.7 0 0 1 11 0m-7.9 3.4a3.9 3.9 0 0 1 4.8 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M7 6v3m10-3v3m-5-3v13m-3 0h6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="18" r=".8"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4.4" rx="1.5"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8.5 12h7m-7 4h5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 10 17-6.4a.6.6 0 0 1 .8.8L14.4 21 11 13 3 10Z"/><path d="m11 13 6-6"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="m3 14 3.5-8h11L21 14v4.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 14h5.7l1.3 2h4l1.3-2H21"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h7.5L19 9v10a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V5A1.5 1.5 0 0 1 6.5 3.5Z"/><path d="M13 4v5.5h5.5M8.5 13.5h7m-7 3h5"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.5"/><path d="m5 18 4-4 3 2 4.3-5 4.7 4.4"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></symbol>
+  <symbol id="i-delete" viewBox="0 0 24 24"><path d="M3.5 6.5h17M9 6V4.5h6V6M6 7.5l.9 12h10.2l.9-12M10 10v6m4-6v6"/></symbol>
+</svg>
+<main class="app">
+  <aside class="rail glass" aria-label="设备连接与存储">
+    <header class="rail-head">
+      <div class="wordmark"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m12.6 13.5 13.1-5.2-4.9 13.3-2.3-5.7-5.9-2.4Z" fill="white"/><path d="m18.4 16.1 4-4.3" stroke="#70baff" stroke-width="1.3"/><path d="M6.2 17.6a9.5 9.5 0 0 0 8.1 8M10.3 17a6 6 0 0 0 4.9 4.8" stroke="white" stroke-width="2.1" stroke-linecap="round"/></svg></span>AeroDrop</div>
+      <span class="online" id="online" role="status"><i></i><span id="status-count">连接中</span></span>
+    </header>
+    <section class="pair">
+      <h2>扫码连接</h2><p>用同一 Wi-Fi 下的手机扫描二维码</p>
+      <div class="qr-stage"><div class="qr-shell"><img id="qr" alt="手机配对二维码" hidden><span id="qr-note">正在生成二维码…</span></div></div>
+      <div class="address-line"><code id="address">—</code><button id="copy-link" class="icon-btn subtle" title="复制手机配对链接" aria-label="复制手机配对链接" disabled><svg class="icon"><use href="#i-copy"/></svg></button></div>
+    </section>
+    <section class="network">
+      <div class="field-head"><label for="iface">网络接口</label><button id="refresh" class="icon-btn subtle" title="刷新网络接口" aria-label="刷新网络接口"><svg class="icon"><use href="#i-redo"/></svg></button></div>
+      <div class="select-wrap"><svg class="icon"><use href="#i-wifi"/></svg><select id="iface" aria-label="选择用于手机连接的网络接口"></select><svg class="icon arrow"><use href="#i-chevron"/></svg></div>
+    </section>
+    <section class="storage">
+      <div class="field-head"><h2>接收文件夹</h2><button class="link" id="change-storage">更改</button></div>
+      <button class="storage-path" id="open-path" title="打开接收文件夹"><span class="folder-tile"><svg class="icon"><use href="#i-folder"/></svg></span><span id="storage-path">正在读取…</span><span aria-hidden="true" class="external">↗</span></button>
+    </section>
+  </aside>
+  <section class="desk">
+    <header class="toolbar"><h1>传输工作台</h1><div class="tools">
+      <button class="icon-btn" id="open-folder" aria-label="打开接收文件夹" title="打开接收文件夹"><svg class="icon"><use href="#i-folder"/></svg></button>
+      <button class="icon-btn" id="change-folder" aria-label="更改接收文件夹" title="更改接收文件夹"><svg class="icon"><use href="#i-edit"/></svg></button>
+      <button class="icon-btn" id="theme" aria-label="切换到深色模式" title="切换到深色模式"><svg class="icon"><use href="#i-moon"/></svg></button>
+    </div></header>
+    <section class="drop glass" id="drop-zone" aria-labelledby="drop-title">
+      <div class="drop-inner">
+        <div class="drop-copy"><h2 id="drop-title">拖入文件或文件夹</h2><p>立即共享给已连接的手机</p><div class="pickers"><button class="primary" id="pick-files"><svg class="icon"><use href="#i-plus"/></svg>选择文件</button><button class="quiet" id="pick-folder">选择文件夹</button></div></div>
+        <svg class="plane-art" viewBox="0 0 196 150" fill="none" aria-hidden="true">
+          <defs><linearGradient id="wing" x1=".1" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#E3F6FF"/><stop offset=".5" stop-color="#A5DFFF"/><stop offset="1" stop-color="#6BA5FF"/></linearGradient><linearGradient id="fold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#85BCFF"/><stop offset="1" stop-color="#3769DF"/></linearGradient><linearGradient id="belly" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F2F9FF"/><stop offset=".55" stop-color="#D1E8FF"/><stop offset="1" stop-color="#8DAEFF"/></linearGradient></defs>
+          <g class="orbits" stroke="#789DEC" stroke-opacity=".3"><ellipse cx="101" cy="110" rx="82" ry="22" transform="rotate(-13 101 110)"/><ellipse cx="101" cy="110" rx="63" ry="16" transform="rotate(-13 101 110)"/><ellipse cx="101" cy="110" rx="43" ry="10" transform="rotate(-13 101 110)"/></g>
+          <g class="plane-body" stroke-linejoin="round"><path d="m31 64 127-47-42 92-39-30Z" fill="url(#wing)" stroke="#EEF9FF" stroke-width="2"/><path d="m70 77 88-60-70 72-8 16Z" fill="url(#fold)" stroke="#80ACEF"/><path d="m80 105 8-17 15 9Z" fill="#577ED2"/><path d="m88 88 70-71-42 92Z" fill="url(#belly)" stroke="#F5FBFF" stroke-width="1.2"/></g>
+        </svg>
+      </div>
+    </section>
+    <section class="compose glass" aria-labelledby="compose-title">
+      <div class="section-title"><span class="mini-tile lilac"><svg class="icon"><use href="#i-text"/></svg></span><h2 id="compose-title">文字互传</h2></div>
+      <form id="text-form"><label for="message" class="sr-only">要发送的文字或链接</label><textarea id="message" rows="2" maxlength="65536" placeholder="输入文字，或粘贴链接…"></textarea><div class="compose-actions"><button type="button" class="link paste" id="paste-send"><svg class="icon"><use href="#i-paste"/></svg>粘贴发送</button><button class="primary send" id="send" title="发送 (Ctrl+Enter)" disabled><svg class="icon"><use href="#i-send"/></svg>发送</button></div></form>
+    </section>
+    <section class="history glass" aria-labelledby="history-title">
+      <header><div class="section-title"><span class="mini-tile blue"><svg class="icon"><use href="#i-list"/></svg></span><h2 id="history-title">传输记录</h2></div><span class="item-count" id="count">0 项</span></header>
+      <div class="empty" id="empty"><span class="empty-tile"><svg class="icon"><use href="#i-inbox"/></svg></span><div><strong>尚无传输记录</strong><p>收发的文件和文字会显示在这里。</p></div></div>
+      <div id="records" class="records" tabindex="0" aria-label="本次会话的传输记录"></div>
+    </section>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="remove-dialog"><h2>删除这条记录？</h2><p>文件会保留在原位置，手机端的共享链接将失效。</p><div><button class="quiet" id="remove-cancel">取消</button><button class="danger" id="remove-ok">删除记录</button></div></dialog>
+<script src="desktop.js"></script>
+</body>
+</html>

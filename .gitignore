@@ -1,0 +1,31 @@
+# Python, packaging and tests
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local settings, share sessions and received files
+.env
+.env.*
+!.env.example
+/settings.json
+/AeroDrop/
+/received/
+*.part
+*.log
+*.lnk
+
+# Local tools and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
