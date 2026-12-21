@@ -7,7 +7,7 @@ name = "aerodrop"
 version = "1.0.0"
 description = "在本地 Wi-Fi 上直接传送原始文件与文字的桌面工具"
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-MITNC-1.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [

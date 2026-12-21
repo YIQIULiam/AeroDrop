@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/YIQIULiam/AeroDrop/actions/workflows/ci.yml/badge.svg)](https://github.com/YIQIULiam/AeroDrop/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/YIQIULiam/AeroDrop?color=2563eb)](https://github.com/YIQIULiam/AeroDrop/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows_10%2F11-0078d4)](https://github.com/YIQIULiam/AeroDrop/releases)
 
 简体中文 | [English](README.en.md)
@@ -94,4 +94,4 @@ AeroDrop/
 
 ## 许可证
 
-本项目采用 [MIT 许可证](LICENSE)。
+本项目采用 [MITNC-1.0 许可证](LICENSE)。
